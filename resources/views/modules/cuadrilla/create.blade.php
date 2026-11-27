@@ -47,7 +47,6 @@
                         label="Observación"
                         placeholder="Ej. Detalles sobre la cuadrilla"
                         :value="old('observacion', $cuadrilla?->observacion)"
-                        required
                         autofocus/>
                         <div>
                             <label

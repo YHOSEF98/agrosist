@@ -11,10 +11,16 @@ class Cuadrilla extends Model
         'nombre',
         'labore_id',
         'observacion',
+        'team_id'
     ];
     public function labor()
     {
         return $this->belongsTo(Labore::class, 'labore_id');
+    }
+
+    public function team()
+    {
+        return $this->belongsTo(Team::class, 'team_id');
     }
     
     public function trabajadores()

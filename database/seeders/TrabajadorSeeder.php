@@ -29,7 +29,7 @@ class TrabajadorSeeder extends Seeder
             'salario' => '1000.00',
             'aux_transporte' => '200000.00',
             'team_id' => 1,
-            'estatus' => 'activo',
+            'estatus' => true,
         ]);
         Trabajador::firstOrCreate([
             'nombres' => 'yhosef',
@@ -47,7 +47,7 @@ class TrabajadorSeeder extends Seeder
             'salario' => '1000.00',
             'aux_transporte' => '200000.00',
             'team_id' => 1,
-            'estatus' => 'activo',
+            'estatus' => true,
         ]);
 
     }

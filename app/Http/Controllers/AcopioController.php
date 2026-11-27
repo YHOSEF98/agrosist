@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Acopio;
 use App\Models\Finca;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AcopioController extends Controller
 {
@@ -13,7 +14,7 @@ class AcopioController extends Controller
      */
     public function index()
     {
-        $acopios = Acopio::all();
+        $acopios = Acopio::whereHas('finca', function ($query) {$query->where('team_id', Auth::user()->currentTeam->id);})->get();
         return view('modules.acopio.index', compact('acopios'));
     }
 
@@ -23,7 +24,7 @@ class AcopioController extends Controller
     public function create()
     {
         $acopio = null;
-        $fincas = Finca::all();
+        $fincas = Finca::where('team_id',Auth::user()->currentTeam->id)->get();
         return view('modules.acopio.create', compact('acopio', 'fincas'));
     }
 
@@ -63,7 +64,7 @@ class AcopioController extends Controller
      */
     public function edit(string $current_team, Acopio $acopio)
     {
-        $fincas = Finca::all();
+        $fincas = Finca::where('team_id',Auth::user()->currentTeam->id)->get();
         return view('modules.acopio.create', compact('acopio', 'fincas'));
     }
 

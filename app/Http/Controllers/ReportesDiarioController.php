@@ -6,6 +6,7 @@ use App\Models\ReportesDiario;
 use App\Models\Labore;
 use App\Models\Lote;
 use App\Models\Acopio;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
 class ReportesDiarioController extends Controller
@@ -15,7 +16,8 @@ class ReportesDiarioController extends Controller
      */
     public function index()
     {
-        $reportesDiarios = ReportesDiario::all();
+        $reportesDiarios = ReportesDiario::whereDate('fecha', today())
+            ->whereHas('cuadrilla', function ($query) {$query->where('team_id', Auth::user()->currentTeam->id);})->get();
         return view('modules.reporte_diario.index', compact('reportesDiarios'));
     }
 
@@ -26,7 +28,7 @@ class ReportesDiarioController extends Controller
     {
         $reporte = null;
         $lotes = Lote::all();
-        $acopios = Acopio::all();
+        $acopios = Acopio::whereHas('finca', function ($query) {$query->where('team_id', Auth::user()->currentTeam->id);})->get();
         $labores = Labore::all();
         return view('modules.reporte_diario.create', compact('labores', 'lotes', 'acopios','reporte'));
     }

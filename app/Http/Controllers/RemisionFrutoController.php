@@ -15,7 +15,7 @@ class RemisionFrutoController extends Controller
      */
     public function index()
     {
-        $remisiones = RemisionFruto::all();
+        $remisiones = RemisionFruto::where('team_id',Auth::user()->currentTeam->id)->get();
         return view('modules.remision.index', compact('remisiones'));
     }
 

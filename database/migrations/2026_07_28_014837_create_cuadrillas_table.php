@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('nombre');
             $table->foreignId('labore_id')->constrained('labores')->onDelete('cascade');
             $table->string('observacion')->nullable();
+            $table->foreignId('team_id')->constrained()->onDelete('cascade');
             $table->timestamps();
             
         });

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Finca;
 use App\Models\Team;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class FincaController extends Controller
 {
@@ -13,7 +14,7 @@ class FincaController extends Controller
      */
     public function index()
     {
-        $fincas = Finca::all();
+        $fincas = Finca::where('team_id',Auth::user()->currentTeam->id)->get();
         return view('modules.finca.index', compact('fincas'));
     }
 

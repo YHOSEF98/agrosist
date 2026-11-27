@@ -7,6 +7,7 @@ use App\Models\Labore;
 use App\Models\Trabajador;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 class CuadrillaController extends Controller
 {
@@ -15,7 +16,7 @@ class CuadrillaController extends Controller
      */
     public function index()
     {
-        $cuadrillas = Cuadrilla::all();
+        $cuadrillas = Cuadrilla::where('team_id',Auth::user()->currentTeam->id)->get();
         return view('modules.cuadrilla.index', compact('cuadrillas'));
     }
 
@@ -26,7 +27,7 @@ class CuadrillaController extends Controller
     {
         $cuadrilla = null;
         $labores = Labore::all();
-        $trabajadores = Trabajador::all();
+        $trabajadores = Trabajador::where('team_id',Auth::user()->currentTeam->id)->get();
         return view('modules.cuadrilla.create', compact('labores', 'trabajadores', 'cuadrilla'));
     }
 
@@ -58,6 +59,7 @@ class CuadrillaController extends Controller
                 ]);
             }
         }
+        $validated['team_id'] = Auth::user()->currentTeam->id;
 
         // Crear la cuadrilla
         $cuadrilla = Cuadrilla::create($validated);

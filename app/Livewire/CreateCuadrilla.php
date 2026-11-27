@@ -3,6 +3,7 @@
 namespace App\Livewire;
 use App\Models\Trabajador;
 use Livewire\Attributes\On;
+use Illuminate\Support\Facades\Auth;
 use Flux\Flux;
 
 use Livewire\Component;
@@ -49,6 +50,7 @@ class CreateCuadrilla extends Component
             ->toArray();
 
         return Trabajador::query()
+        ->where('team_id', Auth::user()->currentTeam->id)
         ->when($this->fecha, function ($q) {
             $q->whereDoesntHave('cuadrillas', function ($sub) {
                 $sub->whereDate('cuadrillas.fecha', $this->fecha);
