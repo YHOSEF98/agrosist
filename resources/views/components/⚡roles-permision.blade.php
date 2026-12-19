@@ -79,7 +79,7 @@ new class extends Component
     <!-- Lista de permisos -->
     <div class="mb-4">
         <h4 class="text-sm font-semibold mb-2">Permisos disponibles</h4>
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-5 gap-2">
             @foreach($permissions as $permission)
                 <label class="flex items-center space-x-2">
                     <input type="checkbox" wire:model="selectedPermissions"

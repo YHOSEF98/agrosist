@@ -46,33 +46,49 @@ class CuadrillaController extends Controller
             'trabajadores.*' => 'exists:trabajadores,id',
         ]);
 
-        // Validar que cada trabajador no esté ya asignado en esa fecha
-        foreach ($request->trabajadores as $trabajadorId) {
-            $existe = DB::table('cuadrilla_trabajador')
-                ->where('trabajador_id', $trabajadorId)
-                ->where('fecha', $request->fecha)
-                ->exists();
+        try {
 
-            if ($existe) {
-                return back()->withErrors([
-                    'error' => "El trabajador con ID {$trabajadorId} ya está asignado a otra cuadrilla en la fecha {$request->fecha}"
-                ]);
-            }
+            DB::transaction(function () use ($request, &$validated) {
+
+                // Validar que cada trabajador no esté ya asignado en esa fecha
+                foreach ($request->trabajadores as $trabajadorId) {
+                    $existe = DB::table('cuadrilla_trabajador')
+                        ->where('trabajador_id', $trabajadorId)
+                        ->where('fecha', $request->fecha)
+                        ->exists();
+
+                    if ($existe) {
+                        throw new \Exception(
+                            "El trabajador con ID {$trabajadorId} ya está asignado a otra cuadrilla en la fecha {$request->fecha}"
+                        );
+                    }
+                }
+
+                
+                $validated['team_id'] = Auth::user()->currentTeam->id;
+
+                // Crear la cuadrilla
+                $cuadrilla = Cuadrilla::create($validated);
+
+                
+                // Asignar trabajadores a la cuadrilla (tabla intermedia)
+                foreach ($request->trabajadores as $trabajador) {
+                    $cuadrilla->trabajadores()->attach($trabajador['id'], [
+                        'fecha' => $request->fecha
+                        ]);
+                    }
+                });
+
+                return redirect()->route('cuadrillas.index')
+                    ->with('success', 'Cuadrilla creada y trabajadores asignados correctamente.');
+        } catch (\Exception $e) {
+             return back()
+            ->withInput()
+            ->withErrors([
+                'error' => $e->getMessage()
+            ]);
         }
-        $validated['team_id'] = Auth::user()->currentTeam->id;
 
-        // Crear la cuadrilla
-        $cuadrilla = Cuadrilla::create($validated);
-
-        // Asignar trabajadores a la cuadrilla (tabla intermedia)
-        foreach ($request->trabajadores as $trabajador) {
-        $cuadrilla->trabajadores()->attach($trabajador['id'], [
-            'fecha' => $request->fecha
-        ]);
-    }
-
-        return redirect()->route('cuadrillas.index')
-            ->with('success', 'Cuadrilla creada y trabajadores asignados correctamente.');
     }
 
     /**

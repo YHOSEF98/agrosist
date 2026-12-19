@@ -33,9 +33,47 @@
 
                         <div>
                             <label
-                                for="unidad_medida_id"
-                                class="block text-sm font-medium text-neutral-700 dark:text-neutral-300"
+                                for="area_id"
+                                class="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+                                Área
+                            </label>
+
+                            <select
+                                id="area_id"
+                                name="area_id"
+                                class="mt-1.5 block w-full rounded-lg border border-neutral-300
+                                       bg-white px-3 py-2.5 text-sm text-neutral-900 shadow-sm
+                                       outline-none transition
+                                       focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20
+                                       dark:border-neutral-700 dark:bg-neutral-800
+                                       dark:text-neutral-100
+                                       dark:focus:border-violet-500"
                             >
+                                <option value="">
+                                    Seleccione una área
+                                </option>
+
+                                @foreach($areas as $area)
+                                    <option
+                                        value="{{ $area->id }}"
+                                        @selected(old('area_id', $labore?->area_id) == $area->id)
+                                    >
+                                        {{ $area->nombre }}
+                                    </option>
+                                @endforeach
+                            </select>
+
+                            @error('area_id')
+                                <p class="mt-1.5 text-sm text-red-600 dark:text-red-400">
+                                    {{ $message }}
+                                </p>
+                            @enderror
+                        </div>
+
+                        <div>
+                            <label
+                                for="unidad_medida_id"
+                                class="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
                                 Unidad de Medida
                             </label>
 

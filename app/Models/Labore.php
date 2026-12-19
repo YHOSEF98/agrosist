@@ -9,6 +9,7 @@ class Labore extends Model
 {
     protected $fillable = [
         'actividad',
+        'area_id',
         'unidad_medida_id',
         'rendimiento_esperado',
         'valor_unitario',

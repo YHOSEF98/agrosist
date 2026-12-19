@@ -77,12 +77,20 @@
                 </flux:sidebar.group">
                 </flux:navlist.group>
 
+                <flux:sidebar.group :heading="__('SST')" class="grid">
+                    <flux:sidebar.group expandable :expanded="false" icon="cube-transparent" heading="SST" class="grid">
+                        <flux:sidebar.item icon="document-text" :href="route('roles.index')" :current="request()->routeIs('roles.index')" wire:navigate>
+                        {{ __('Datos sociodemográficos') }}
+                        </flux:sidebar.item>
+                </flux:sidebar.group">                
+                </flux:navlist.group>
+
                 <flux:sidebar.group :heading="__('Seguridad')" class="grid">
                     <flux:sidebar.group expandable :expanded="false" icon="lock-closed" heading="Seguridad" class="grid">
                         <flux:sidebar.item icon="adjustments-horizontal" :href="route('roles.index')" :current="request()->routeIs('roles.index')" wire:navigate>
                         {{ __('Roles') }}
                         </flux:sidebar.item>
-                </flux:sidebar.group">
+                </flux:sidebar.group">                
                 </flux:navlist.group>
                 </flux:sidebar.group">       
                 

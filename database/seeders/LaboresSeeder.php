@@ -15,6 +15,7 @@ class LaboresSeeder extends Seeder
     {
         Labore::create([
             'actividad' => 'Alce de fruto',
+            'area_id' => 1,
             'unidad_medida_id' => 1,
             'rendimiento_esperado' => 100,
             'valor_unitario' => 10.00,
@@ -27,6 +28,7 @@ class LaboresSeeder extends Seeder
         ]);
         Labore::create([
             'actividad' => 'Cosecha de RFF en palma adulta',
+            'area_id' => 2,
             'unidad_medida_id' => 1,
             'rendimiento_esperado' => 1.45,
             'valor_unitario' => 40250.34,

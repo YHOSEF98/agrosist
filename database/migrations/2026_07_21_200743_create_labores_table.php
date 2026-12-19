@@ -15,6 +15,7 @@ return new class extends Migration
         Schema::create('labores', function (Blueprint $table) {
             $table->id();
             $table->string('actividad');
+            $table->foreignId('area_id')->nullable()->constrained('areas')->onDelete('cascade'); // Area a la que pertenece la labor
             $table->foreignId('unidad_medida_id')->constrained('unidad_medidas')->onDelete('cascade'); // Hombre/día, bulto, palma, etc.
             $table->decimal('rendimiento_esperado',6,2);
             $table->decimal('valor_unitario', 12, 2);

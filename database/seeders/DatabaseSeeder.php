@@ -22,18 +22,20 @@ class DatabaseSeeder extends Seeder
         //     'email' => 'test@example.com',
         // ]);
         $this->call([
-            UserSeeder::class,
-            TeamSeeder::class,
+            #UserSeeder::class,
+            #TeamSeeder::class,
             TipoDocumentoSeeder::class,
-            EmpresaSeeder::class,
-            FincaSeeder::class,
-            AcopiosSeeder::class,
-            LoteSeeder::class,
+            #EmpresaSeeder::class,
+            #FincaSeeder::class,
+            #AcopiosSeeder::class,
+            #LoteSeeder::class,
             UnidadMedidaSeeder::class,
             AreaSeeder::class,
             CargoSeeder::class,
             LaboresSeeder::class,
-            TrabajadorSeeder::class,
+            #TrabajadorSeeder::class,
+            PermissionSeeder::class,
+            RolSeeder::class,
         ]);
     }
 }

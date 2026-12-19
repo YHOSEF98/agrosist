@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Area;
 use App\Models\Labore;
 use App\Models\UnidadMedida;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class LaboreController extends Controller
 {
@@ -22,9 +25,10 @@ class LaboreController extends Controller
      */
     public function create()
     {
-        $labore= null;        
+        $labore= null;  
+        $areas = Area::all();      
         $unidadesm = UnidadMedida::all();
-        return view('modules.labores.create', compact('unidadesm', 'labore'));
+        return view('modules.labores.create', compact('unidadesm', 'labore', 'areas'));
     }
 
     /**
@@ -34,6 +38,7 @@ class LaboreController extends Controller
     {
         $validate = $request->validate([
             'actividad' => 'required|string|max:255|unique:labores,actividad',
+            'area_id' => 'nullable|exists:areas,id',
             'unidad_medida_id' => 'required|exists:unidad_medidas,id',
             'rendimiento_esperado' => 'required|decimal:0,2',
             'valor_unitario' => 'required|decimal:0,2',
@@ -72,8 +77,9 @@ class LaboreController extends Controller
      */
     public function edit(string $current_team, Labore $labore)
     {
+        $areas = Area::all();
         $unidadesm = UnidadMedida::all();
-        return view('modules.labores.create', compact('labore', 'unidadesm'));
+        return view('modules.labores.create', compact('labore', 'unidadesm', 'areas'));
     }
 
     /**
@@ -83,6 +89,7 @@ class LaboreController extends Controller
     {
         $validate = $request->validate([
             'actividad' => 'required|string|max:255|unique:labores,actividad,' . $labore->id,
+            'area_id' => 'nullable|exists:areas,id',
             'unidad_medida_id' => 'required|exists:unidad_medidas,id',
             'rendimiento_esperado' => 'required',
             'valor_unitario' => 'required',

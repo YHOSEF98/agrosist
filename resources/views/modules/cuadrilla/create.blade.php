@@ -64,7 +64,8 @@
                                        focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20
                                        dark:border-neutral-700 dark:bg-neutral-800
                                        dark:text-neutral-100
-                                       dark:focus:border-violet-500">
+                                       dark:focus:border-violet-500"
+                                       required>
                                 <option value="">
                                     Selecciona una labor
                                 </option>

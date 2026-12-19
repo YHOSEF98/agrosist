@@ -16,8 +16,10 @@ class ReportesDiarioController extends Controller
      */
     public function index()
     {
-        $reportesDiarios = ReportesDiario::whereDate('fecha', today())
-            ->whereHas('cuadrilla', function ($query) {$query->where('team_id', Auth::user()->currentTeam->id);})->get();
+        $reportesDiarios = ReportesDiario::whereHas('cuadrilla', function ($query) {
+        $query->where('team_id', Auth::user()->currentTeam->id);
+        })->latest()->get();
+
         return view('modules.reporte_diario.index', compact('reportesDiarios'));
     }
 
