@@ -1,0 +1,5 @@
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/macayhoc/agrosist/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -R app bootstrap config database public resources routes storage artisan composer.json composer.lock $DEPLOYPATH
