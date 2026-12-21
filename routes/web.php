@@ -23,15 +23,15 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
 
-Route::prefix('instalador')->group(function () {
-    Route::get('welcome', [InstaladorUnicoController::class, 'welcome'])->name('instalador.welcome');
-    Route::post('conexion', [InstaladorUnicoController::class, 'conexion'])->name('instalador.conexion');
-    Route::post('migraciones', [InstaladorUnicoController::class, 'migraciones'])->name('instalador.migraciones');
-    Route::post('seeders', [InstaladorUnicoController::class, 'seeders'])->name('instalador.seeders');
-    Route::post('storage-link', [InstaladorUnicoController::class, 'storageLink'])->name('instalador.storage-link');
-    // Route::view('storage-link', 'instalador.storage-link')->name('instalador.storage-link');
-    // Route::view('final', 'instalador.final')->name('instalador.final');
-});
+// Route::prefix('instalador')->group(function () {
+//     Route::get('welcome', [InstaladorUnicoController::class, 'welcome'])->name('instalador.welcome');
+//     Route::post('conexion', [InstaladorUnicoController::class, 'conexion'])->name('instalador.conexion');
+//     Route::post('migraciones', [InstaladorUnicoController::class, 'migraciones'])->name('instalador.migraciones');
+//     Route::post('seeders', [InstaladorUnicoController::class, 'seeders'])->name('instalador.seeders');
+//     Route::post('storage-link', [InstaladorUnicoController::class, 'storageLink'])->name('instalador.storage-link');
+//     // Route::view('storage-link', 'instalador.storage-link')->name('instalador.storage-link');
+//     // Route::view('final', 'instalador.final')->name('instalador.final');
+// });
 Route::prefix('{current_team}')
     ->middleware(['auth', 'verified', EnsureTeamMembership::class])
     ->group(function () {
