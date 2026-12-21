@@ -15,12 +15,23 @@ use App\Http\Controllers\ProvedoreController;
 use App\Http\Controllers\ConductoreController;
 use App\Http\Controllers\RolesController;
 use App\Http\Controllers\AreaController;
+use App\Http\Controllers\InstaladorUnicoController;
 use App\Http\Middleware\EnsureTeamMembership;
 use App\Models\Roles;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
+
+Route::prefix('instalador')->group(function () {
+    Route::get('welcome', [InstaladorUnicoController::class, 'welcome'])->name('instalador.welcome');
+    Route::post('conexion', [InstaladorUnicoController::class, 'conexion'])->name('instalador.conexion');
+    Route::post('migraciones', [InstaladorUnicoController::class, 'migraciones'])->name('instalador.migraciones');
+    Route::post('seeders', [InstaladorUnicoController::class, 'seeders'])->name('instalador.seeders');
+    Route::post('storage-link', [InstaladorUnicoController::class, 'storageLink'])->name('instalador.storage-link');
+    // Route::view('storage-link', 'instalador.storage-link')->name('instalador.storage-link');
+    // Route::view('final', 'instalador.final')->name('instalador.final');
+});
 Route::prefix('{current_team}')
     ->middleware(['auth', 'verified', EnsureTeamMembership::class])
     ->group(function () {

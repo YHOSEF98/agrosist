@@ -30,3 +30,4 @@ yarn-error.log
 /database/seeders/LoteSeeder.php
 /database/seeders/TrabajadorSeeder.php
 /database/seeders/AcopiosSeeder.php
+vendor.zip

@@ -19,10 +19,5 @@ class UserSeeder extends Seeder
             'email' => 'mayorgalive@hotmail.com',
             'password' => Hash::make('1065245907Mc-'),
         ]);
-        User::firstOrCreate([
-            'name' => 'Yhosef Nicolas Mayorga',
-            'email' => 'sololausareaqui@gmail.com',
-            'password' => Hash::make('1065245907Mc-'),
-        ]);
     }
 }
