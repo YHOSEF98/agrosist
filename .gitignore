@@ -23,9 +23,7 @@ yarn-error.log
 /.vscode
 /.zed
 # Seeders con datos de prueba
-/database/seeders/UserSeeder.php
 /database/seeders/EmpresaSeeder.php
-/database/seeders/TeamSeeder.php
 /database/seeders/FincaSeeder.php
 /database/seeders/LoteSeeder.php
 /database/seeders/TrabajadorSeeder.php
