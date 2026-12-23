@@ -59,7 +59,7 @@ new class extends Component
 };
 ?>
 
-<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-3 xl:grid-cols-3">
 
     {{-- Precipitación acumulada --}}
     <div class="relative overflow-hidden rounded-xl border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-700 dark:bg-neutral-900">
