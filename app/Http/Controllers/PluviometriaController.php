@@ -5,17 +5,106 @@ namespace App\Http\Controllers;
 use App\Models\Pluviometria;
 use App\Models\Pluviometro;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 class PluviometriaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    
+    public function index(Request $request)
     {
-        $pluviometrias = Pluviometria::all();
-        return view('modules.pluviometria.index', compact('pluviometrias'));
+        $teamId = Auth::user()?->currentTeam?->id;
+
+        abort_unless($teamId, 403, 'No hay un equipo activo.');
+
+        // Año seleccionado
+        $anio = (int) $request->input('anio', now()->year);
+
+        if ($anio < 1900 || $anio > now()->year + 1) {
+            $anio = now()->year;
+        }
+
+        // Período seleccionado
+        $inicio = Carbon::create($anio, 1, 1)->startOfDay();
+        $fin = Carbon::create($anio, 12, 31)->endOfDay();
+
+        /*
+        |--------------------------------------------------------------------------
+        | Consulta base: únicamente registros del Team activo
+        |--------------------------------------------------------------------------
+        */
+
+        $consulta = Pluviometria::query()
+            ->whereHas('pluviometro.finca', function ($query) use ($teamId) {
+                $query->where('team_id', $teamId);
+            })
+            ->whereBetween('fecha', [$inicio, $fin]);
+
+        /*
+        |--------------------------------------------------------------------------
+        | Indicadores
+        |--------------------------------------------------------------------------
+        */
+
+        $totalAnual = (clone $consulta)->sum('cantidad');
+
+        $totalReportes = (clone $consulta)->count();
+
+        $promedioMensual = $totalAnual / 12;
+
+        /*
+        |--------------------------------------------------------------------------
+        | Años disponibles del Team activo
+        |--------------------------------------------------------------------------
+        */
+
+        $aniosDisponibles = Pluviometria::query()
+            ->whereHas('pluviometro.finca', function ($query) use ($teamId) {
+                $query->where('team_id', $teamId);
+            })
+            ->select('fecha')
+            ->distinct()
+            ->orderByDesc('fecha')
+            ->pluck('fecha')
+            ->map(fn ($fecha) => Carbon::parse($fecha)->year)
+            ->unique()
+            ->values();
+
+        $aniosDisponibles->push(now()->year);
+
+        $aniosDisponibles = $aniosDisponibles
+            ->unique()
+            ->sortDesc()
+            ->values();
+
+        /*
+        |--------------------------------------------------------------------------
+        | Tabla de reportes
+        |--------------------------------------------------------------------------
+        */
+
+        $pluviometrias = (clone $consulta)
+            ->with('pluviometro')
+            ->orderByDesc('fecha')
+            ->paginate(15)
+            ->withQueryString();
+
+        /*
+        |--------------------------------------------------------------------------
+        | Retornar vista
+        |--------------------------------------------------------------------------
+        */
+
+        return view('modules.pluviometria.index', compact(
+            'anio',
+            'aniosDisponibles',
+            'totalAnual',
+            'totalReportes',
+            'promedioMensual',
+            'pluviometrias'
+        ));
     }
+
 
     /**
      * Show the form for creating a new resource.
